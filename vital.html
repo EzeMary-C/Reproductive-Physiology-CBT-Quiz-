@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+
+
+
+
+
+Health Check by Mary
+
+
+
+/* GENERAL STYLES */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #e8f8f5, #f4f7fb);
+    color: #263238;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 520px;
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    text-align: center;
+    padding: 35px 10px;
+}
+
+.logo {
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+header h1 {
+    font-size: 32px;
+    color: #087f68;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+header p {
+    color: #607d8b;
+    font-size: 16px;
+}
+
+/* CARDS */
+
+.card {
+    background: white;
+    border-radius: 22px;
+    padding: 28px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.07);
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.card-title h2 {
+    color: #087f68;
+    font-size: 23px;
+}
+
+.icon {
+    font-size: 28px;
+}
+
+.instructions {
+    background: #effaf7;
+    border-left: 4px solid #18a689;
+    padding: 15px;
+    border-radius: 10px;
+    line-height: 1.7;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+/* PULSE SECTION */
+
+.timer {
+    text-align: center;
+    font-size: 38px;
+    font-weight: bold;
+    color: #087f68;
+    margin: 15px 0;
+}
+
+.timer-label {
+    text-align: center;
+    color: #78909c;
+    font-size: 13px;
+}
+
+.pulse-area {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.pulse-btn {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #ff5277, #e91e63);
+    color: white;
+    font-size: 23px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(233,30,99,0.3);
+    transition: transform 0.12s, box-shadow 0.2s;
+    touch-action: manipulation;
+    user-select: none;
+}
+
+.pulse-btn:active:not(:disabled) {
+    transform: scale(0.93);
+    box-shadow: 0 5px 15px rgba(233,30,99,0.3);
+}
+
+.pulse-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.tap-count {
+    text-align: center;
+    font-size: 18px;
+    margin: 18px 0;
+    font-weight: 600;
+}
+
+.tap-count span {
+    color: #e91e63;
+    font-size: 25px;
+}
+
+.start-btn {
+    width: 100%;
+    padding: 16px;
+    background: #087f68;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.start-btn:hover {
+    background: #066a57;
+}
+
+/* BMI FORM */
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #e0e8eb;
+    border-radius: 12px;
+    font-size: 17px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.input-group input:focus {
+    border-color: #18a689;
+}
+
+.calculate-btn {
+    width: 100%;
+    background: #087f68;
+    color: white;
+    border: none;
+    padding: 17px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.calculate-btn:hover {
+    background: #066a57;
+}
+
+/* RESULTS */
+
+.result {
+    margin-top: 25px;
+    padding: 22px;
+    border-radius: 15px;
+    text-align: center;
+    display: none;
+}
+
+.result h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.result-number {
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.result-category {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.result-description {
+    font-size: 13px;
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+/* HEALTH STATUS COLOURS */
+
+.green {
+    background: #e6f8ed;
+    color: #16803c;
+}
+
+.yellow {
+    background: #fff5d6;
+    color: #a66c00;
+}
+
+.red {
+    background: #ffe7e7;
+    color: #c62828;
+}
+
+/* HEALTH TIPS */
+
+.tips {
+    display: none;
+    margin-top: 20px;
+}
+
+.tips.show {
+    display: block;
+    animation: fadeIn 0.7s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tip-box {
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.do {
+    background: #eefaf2;
+    border-left: 4px solid #27ae60;
+}
+
+.dont {
+    background: #fff0f0;
+    border-left: 4px solid #e74c3c;
+}
+
+.tip-box h4 {
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.do h4 {
+    color: #16803c;
+}
+
+.dont h4 {
+    color: #c62828;
+}
+
+/* RESET BUTTON */
+
+.reset-btn {
+    margin-top: 15px;
+    width: 100%;
+    padding: 13px;
+    color: #087f68;
+    background: white;
+    border: 2px solid #087f68;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.reset-btn:hover {
+    background: #effaf7;
+}
+
+/* DISCLAIMER */
+
+.disclaimer {
+    text-align: center;
+    background: #fff8e1;
+    border-radius: 12px;
+    padding: 18px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #795548;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px 5px;
+    color: #78909c;
+    font-size: 13px;
+}
+
+/* MOBILE DESIGN */
+
+@media(max-width:480px) {
+
+    body {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    .pulse-btn {
+        width: 160px;
+        height: 160px;
+    }
+
+    .result-number {
+        font-size: 36px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+
+
+
+
+
+
+<!-- HEADER -->
+
+
+
+    ❤️
+
+    Health Check by Mary
+
+    Check your heart rate and BMI in seconds.
+
+
+
+
+<!-- CARD 1: HEART RATE -->
+
+
+
+    
+        💓
+        Tap Pulse
+    
+
+    
+        Find your pulse on your wrist or the side of your neck.
+        Press gently with two fingers, then tap the button
+        with every beat.
+
+        <ms-copilot-line-break><ms-copilot-line-break>
+
+        Tip:
+        Sit quietly for 5 minutes before checking your
+        resting heart rate. If using your neck, press
+        on one side only.
+    
+
+    TIME REMAINING
+
+    15s
+
+    
+
+        
+            ❤️<ms-copilot-line-break>
+            TAP
+        
+
+    
+
+    
+        Your Taps:
+        0
+    
+
+    
+        ▶ Start 15-Second Test
+    
+
+    <!-- PULSE RESULT -->
+
+    
+
+        Your Estimated Heart Rate
+
+        
+
+        
+
+        
+
+    
+
+    <!-- PULSE TIPS -->
+
+    
+
+        
+
+            ✅ Do
+
+            
+
+        
+
+        
+
+            ❌ Don't
+
+            
+
+        
+
+    
+
+    
+        ↻ Reset Heart Rate
+    
+
+
+
+
+<!-- CARD 2: BMI -->
+
+
+
+    
+        ⚖️
+        BMI Calculator
+    
+
+    
+
+        Enter your weight and height to calculate
+        your Body Mass Index (BMI).
+
+        <ms-copilot-line-break><ms-copilot-line-break>
+
+        BMI is a screening guide for adults aged 20
+        and over, not a complete measure of health.
+
+    
+
+    
+
+        
+
+            
+                Weight (kg)
+            
+
+            
+
+        
+
+        
+
+            
+                Height (cm)
+            
+
+            
+
+        
+
+        
+            Calculate My BMI
+        
+
+    
+
+    <!-- BMI RESULT -->
+
+    
+
+        Your Body Mass Index
+
+        
+
+        
+
+        
+
+    
+
+    <!-- BMI TIPS -->
+
+    
+
+        
+
+            ✅ Do
+
+            
+
+        
+
+        
+
+            ❌ Don't
+
+            
+
+        
+
+    
+
+    
+        ↻ Reset BMI
+    
+
+
+
+
+<!-- DISCLAIMER -->
+
+
+
+    ⚠️ Important Health Notice
+
+    <ms-copilot-line-break><ms-copilot-line-break>
+
+    This is for information only, not a medical diagnosis.
+
+    <ms-copilot-line-break><ms-copilot-line-break>
+
+    These tools are intended for adults.
+    Results are estimates and should not replace
+    professional medical advice.
+
+    <ms-copilot-line-break><ms-copilot-line-break>
+
+    If you have concerns about your health,
+    speak with a qualified healthcare professional.
+
+    Seek urgent medical help for chest pain,
+    severe difficulty breathing or fainting.
+
+
+
+
+<!-- FOOTER -->
+
+
+
+    ❤️ Health Check by Mary
+
+    <ms-copilot-line-break><ms-copilot-line-break>
+
+    Made with care for better health awareness.
+
+
+
+
+
+
+
+
+/* =====================================
+   HEART RATE TAP COUNTER
+===================================== */
+
+let taps = 0;
+
+let pulseInterval = null;
+
+let pulseDeadline = 0;
+
+let pulseRunning = false;
+
+const pulseButton =
